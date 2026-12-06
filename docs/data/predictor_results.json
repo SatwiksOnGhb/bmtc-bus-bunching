@@ -1,0 +1,15 @@
+{
+ "status": "pending",
+ "owner": "Part 3 (Vikas)",
+ "note": "Predictor not yet trained; show 'Awaiting results'. Do not invent numbers.",
+ "schema": {
+  "model": "threshold_rule | lightgbm | lstm | tcn",
+  "horizon_k_stops": "3 | 5 | 8",
+  "split": "test | held_out_route",
+  "precision": "float",
+  "recall": "float",
+  "f1": "float",
+  "pr_auc": "float"
+ },
+ "rows": []
+}

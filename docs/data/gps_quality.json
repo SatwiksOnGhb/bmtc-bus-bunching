@@ -1,0 +1,11 @@
+{
+ "source_gps_rows": 6014946,
+ "valid_rows": 6013915,
+ "unique_buses": 1942,
+ "matched_gps_points": 399828,
+ "matched_same_way_pairs": 88350,
+ "speed_rows": 2198,
+ "matched_ways": 325,
+ "minimum_timestamp": "2019-08-01 07:00:00+05:30",
+ "maximum_timestamp": "2019-08-01 19:00:00+05:30"
+}

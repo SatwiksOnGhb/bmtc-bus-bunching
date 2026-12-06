@@ -1,0 +1,16 @@
+{
+ "status": "pending",
+ "owner": "Part 3 (Vikas)",
+ "note": "MAPPO not yet trained; show 'Awaiting results'. Do not invent numbers.",
+ "schema": {
+  "policy": "mappo_no_pred | mappo_with_pred | ippo",
+  "route": "375d | 378 | 401m",
+  "condition": "base | rain | breakdown",
+  "headway_cv": "float",
+  "bunched_arrivals_pct": "float",
+  "mean_passenger_wait_s": "float",
+  "mean_trip_time_s": "float",
+  "mean_hold_s": "float"
+ },
+ "rows": []
+}
