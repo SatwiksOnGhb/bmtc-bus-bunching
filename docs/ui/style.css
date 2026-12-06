@@ -129,3 +129,5 @@ code{background:var(--code);padding:1px 6px;border-radius:5px;font-size:13px}
 .plain{margin:6px 0 0;padding-left:20px}.plain li{margin:4px 0}
 .limits{margin:6px 0 0;padding-left:22px}.limits li{margin:8px 0;max-width:980px}
 .leaflet-container{font:inherit}
+
+.tiles-dark{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}

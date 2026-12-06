@@ -10,7 +10,7 @@ function makePanel(host, run, policyId, theme) {
   const counters = el('div', { class: 'counters' });
   host.append(title, mapDiv, counters);
   const map = L.map(mapDiv, { zoomControl: true, preferCanvas: true, attributionControl: true });
-  L.tileLayer(`https://{s}.basemaps.cartocdn.com/${theme === 'dark' ? 'dark' : 'light'}_all/{z}/{x}/{y}{r}.png`, { maxZoom: 18, attribution: '&copy; OpenStreetMap contributors &copy; CARTO' }).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: theme === 'dark' ? 'tiles-dark' : '', attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
   const all = [];
   const dirColor = ['#4C78A8', '#9B6FB3'];
   run.route.directions.forEach((d, i) => {
