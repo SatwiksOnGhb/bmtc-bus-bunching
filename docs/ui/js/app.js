@@ -19,11 +19,14 @@ const store = {
 const state = {
   route: store.get('route', '375d'),
   cond: store.get('cond', 'base'),
+  seed: store.get('seed', '1'),
   theme: store.get('theme', 'light'),
   screen: (location.hash || '#overview').slice(1),
 };
 if (!ROUTES.some(r => r.id === state.route)) state.route = '375d';
 if (!SCENARIOS.some(s => s.id === state.cond)) state.cond = 'base';
+const SEEDS = ['1', '2', '3', '4', '5', '101', '102', '103'];
+if (!SEEDS.includes(String(state.seed))) state.seed = '1';
 if (!SCREENS.some(s => s.id === state.screen)) state.screen = 'overview';
 
 let data = null;
@@ -39,6 +42,10 @@ function buildChrome() {
   const sr = document.getElementById('sel-route'), sc = document.getElementById('sel-cond');
   ROUTES.forEach(r => sr.append(el('option', { value: r.id }, r.label)));
   SCENARIOS.forEach(s => sc.append(el('option', { value: s.id }, s.label)));
+  const ss = document.getElementById('sel-seed');
+  SEEDS.forEach(v => ss.append(el('option', { value: v }, 'Seed ' + v)));
+  ss.value = state.seed;
+  ss.addEventListener('change', () => setState({ seed: ss.value }));
   sr.value = state.route; sc.value = state.cond;
   sr.addEventListener('change', () => setState({ route: sr.value }));
   sc.addEventListener('change', () => setState({ cond: sc.value }));
@@ -63,8 +70,8 @@ function showError(err) {
 let disposer = null, token = 0;
 function setState(patch) {
   Object.assign(state, patch);
-  if (patch.route) store.set('route', state.route); if (patch.cond) store.set('cond', state.cond);
-  document.getElementById('sel-route').value = state.route; document.getElementById('sel-cond').value = state.cond; render();
+  if (patch.route) store.set('route', state.route); if (patch.cond) store.set('cond', state.cond); if (patch.seed) store.set('seed', state.seed);
+  document.getElementById('sel-route').value = state.route; document.getElementById('sel-cond').value = state.cond; document.getElementById('sel-seed').value = state.seed; render();
 }
 const RENDERERS = { overview: renderOverview, policies: renderPolicies, headways: renderHeadways, validation: renderValidation, replay: renderReplay, timespace: renderTimeSpace, learned: renderLearned, about: renderAbout };
 async function render() {

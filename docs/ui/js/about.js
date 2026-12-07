@@ -8,7 +8,7 @@ const LIMITS = [
   ['Timetable simplifications', 'The timetable has near-duplicate trips, so one trip per two minutes is kept. Trips are not linked and there are no terminal layovers.'],
   ['Strict bunching threshold', 'A bus is bunched when its gap is under 20% of the scheduled gap. The 50% threshold and headway CV are reported too.'],
   ['Small simulator glitches', '24 of 288 runs had 1 to 3 buses briefly stuck and moved ahead.'],
-  ['Saved replay only', 'The replay is one pre-computed run (seed 1). The logs do not record the hold applied at each stop, so none is shown.'],
+  ['Saved replay only', 'The replay is a pre-computed run; choose one of 8 saved seeds with the Seed menu. The logs do not record the hold applied at each stop, so none is shown.'],
 ];
 export function renderAbout(root) {
   root.append(el('h1', {}, 'About & Limitations'),

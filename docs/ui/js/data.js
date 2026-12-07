@@ -51,7 +51,7 @@ export const loadGpsHourly = () => getJSON('gps_corridor_hourly.json');
 export const loadGpsQuality = () => getJSON('gps_quality.json');
 export const loadHist = () => getJSON('headway_ratio_hist.json');
 export const loadByHour = () => getJSON('bunched_by_hour.json');
-export const loadReplay = (route, cond) => getJSON(`replay/${route}_${cond}_s1.json`);
+export const loadReplay = (route, cond, seed = 1) => getJSON(`replay/${route}_${cond}_s${seed}.json`);
 export async function loadRuns() {
   if (cache.has('kpi_runs.csv')) return cache.get('kpi_runs.csv');
   const rows = parseCSV(await getText('kpi_runs.csv'), 'kpi_runs.csv');

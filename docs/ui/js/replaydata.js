@@ -31,8 +31,8 @@ export function pointAt(g, d) {
   const f = (d - cum[lo]) / ((cum[hi] - cum[lo]) || 1); return [g.path[lo][0] + f * (g.path[hi][0] - g.path[lo][0]), g.path[lo][1] + f * (g.path[hi][1] - g.path[lo][1])];
 }
 
-export async function loadRun(routeId, cond) {
-  const [routes, rp] = await Promise.all([loadRoutes(), loadReplay(routeId, cond)]);
+export async function loadRun(routeId, cond, seed = 1) {
+  const [routes, rp] = await Promise.all([loadRoutes(), loadReplay(routeId, cond, seed)]);
   const route = routes.find(r => r.id === routeId);
   if (!route) throw new Error('routes.json has no route ' + routeId);
   const geo = {}; route.directions.forEach(d => { geo[d.pattern_id] = buildGeometry(d); });

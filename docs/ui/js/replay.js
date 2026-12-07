@@ -1,4 +1,4 @@
-// Screen 2: Live Replay of saved simulation runs (seed 1). Not live data.
+// Screen 2: Live Replay of saved simulation runs (selectable seed). Not live data.
 import { POLICIES, POLICY, el, routeLabel, scenarioLabel, SCENARIOS } from './util.js';
 import { loadRun, busesAt, clock, STATUS_COLOR, STATUS_LABEL, T0 } from './replaydata.js';
 
@@ -45,7 +45,7 @@ function makePanel(host, run, policyId, theme) {
 }
 
 export async function renderReplay(root, state, data, ctx) {
-  const run = await loadRun(state.route, state.cond);
+  const run = await loadRun(state.route, state.cond, state.seed);
   const rl = routeLabel(state.route), sl = scenarioLabel(state.cond);
   const dispose = [];
   const tEnd = Math.ceil(run.tMax);
@@ -56,7 +56,7 @@ export async function renderReplay(root, state, data, ctx) {
 
   root.append(el('h1', {}, 'Live Replay'),
     el('p', { class: 'lede' }, `${rl} · ${sl}. Buses move along the road between logged stop arrivals.`));
-  root.append(el('div', { class: 'banner' }, el('strong', {}, 'Replay of saved simulation run, seed 1.'), ' This is pre-computed, not live SUMO and not a real BMTC feed. Real-time SUMO runs stay in the Streamlit dashboard.'));
+  root.append(el('div', { class: 'banner' }, el('strong', {}, `Replay of saved simulation run, seed ${state.seed}.`), ' This is pre-computed, not live SUMO and not a real BMTC feed. Real-time SUMO runs stay in the Streamlit dashboard.'));
   if (switchedNote) { const toast = el('div', { class: 'toast', role: 'status' }, switchedNote); root.append(toast); setTimeout(() => toast.remove(), 4000); }
 
   // Controls

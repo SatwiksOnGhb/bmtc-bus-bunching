@@ -66,12 +66,12 @@ function panel(run, g, patIdx, policyId, view, shared) {
 }
 
 export async function renderTimeSpace(root, state) {
-  const run = await loadRun(state.route, state.cond);
+  const run = await loadRun(state.route, state.cond, state.seed);
   const rl = routeLabel(state.route), sl = scenarioLabel(state.cond);
   const nDir = run.patGeo.length; if (mem.dir >= nDir) mem.dir = 0;
   root.append(el('h1', {}, 'Time-Space Analysis'),
     el('p', { class: 'lede' }, `${rl} · ${sl}. Each line is one bus travelling along the route. When two lines touch, the buses are bunched.`));
-  root.append(el('div', { class: 'banner' }, el('strong', {}, 'Replay of saved simulation run, seed 1.'), ' Drag on a chart to zoom both charts together; double-click to reset.'));
+  root.append(el('div', { class: 'banner' }, el('strong', {}, `Replay of saved simulation run, seed ${state.seed}.`), ' Drag on a chart to zoom both charts together; double-click to reset.'));
   const dirSeg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Direction' }, ...run.patGeo.map((g, i) => el('button', { type: 'button', class: 'segbtn', 'aria-pressed': String(i === mem.dir), onclick: () => { mem.dir = i; build(); paintDir(); } }, g.label)));
   const paintDir = () => [...dirSeg.children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === mem.dir)));
   const sel = id => { const s = el('select', { 'aria-label': 'Policy' }, POLICIES.map(p => el('option', { value: p.id }, p.label))); s.value = id; return s; };
@@ -81,7 +81,7 @@ export async function renderTimeSpace(root, state) {
   root.append(el('div', { class: 'card controls-bar' }, el('div', { class: 'ctl-row' }, dirSeg), el('div', { class: 'ctl-row' },
     el('label', { class: 'check' }, 'Left ', selA), el('label', { class: 'check' }, 'Right ', selB), el('label', { class: 'check' }, dots, ' Mark bunched arrivals (ratio below 0.2) as red dots'), reset)));
   const host = el('div', { class: 'tsgrid' }); root.append(host);
-  root.append(el('div', { class: 'cap' }, 'Source: data/replay/' + state.route + '_' + state.cond + '_s1.json and data/routes.json. Y axis is stop index; hover a point for the stop name.'));
+  root.append(el('div', { class: 'cap' }, 'Source: data/replay/' + state.route + '_' + state.cond + '_s' + state.seed + '.json and data/routes.json. Y axis is stop index; hover a point for the stop name.'));
   let panels = [], view;
   const shared = { dots: mem.dots, redraw: () => panels.forEach(p => p.draw()), reset: () => { Object.assign(view, base()); shared.redraw(); } };
   function base() { const g = run.patGeo[mem.dir]; return { t0: T0, t1: run.tMax, s0: 0, s1: g.stops.length - 1 }; }
