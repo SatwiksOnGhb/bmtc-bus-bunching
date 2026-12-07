@@ -4,7 +4,7 @@ import { loadRuns } from './data.js';
 import { track, theme, axis, chartCard, legend } from './charts.js';
 
 const KPI = [
-  { key: 'headway_cv',            title: 'Headway CV by route',          sub: 'Lower is more even. Bars are means; whiskers are ±1 SD; dots are the 8 seeds.', fmt: fmtCV,  ytitle: 'Headway CV (unitless)' },
+  { key: 'headway_cv',            title: 'Headway CV by route',          sub: 'Lower is more even. Bars are means; whiskers are ±1 SD; dots are the 8 seeds. MAPPO bars come from 3 separate test seeds and show no whiskers.', fmt: fmtCV,  ytitle: 'Headway CV (unitless)' },
   { key: 'bunched',               title: 'Bunched arrivals by route',    sub: 'Share of stop arrivals closer than the chosen fraction of the scheduled gap.',        fmt: fmtPct, ytitle: 'Bunched arrivals (%)' },
   { key: 'mean_passenger_wait_s', title: 'Mean passenger wait by route', sub: 'Seconds a passenger waits at the stop.',                                              fmt: fmtSec, ytitle: 'Wait (seconds)' },
   { key: 'mean_trip_time_s',      title: 'Mean trip time by route',      sub: 'Seconds from first to last stop. Holding adds time.',                                  fmt: fmtSec, ytitle: 'Trip time (seconds)' },
@@ -108,7 +108,7 @@ function scatterCard(cond, rows, pols) {
   const lg = el('div', { class: 'legend' });
   lg.append(legend(pols.map(p => ({ label: p.label, color: p.color, sym: '●' }))), legend(ROUTES.map(r => ({ label: r.label, sym: symOf[r.id] }))));
   card.insertBefore(lg, card.querySelector('.chartbox'));
-  card.querySelector('.cap').textContent += '. The dashed box is the region no rule-based policy reaches: faster than the quickest holding policy and more even than the most even one.';
+  card.querySelector('.cap').textContent += '. The dashed box is the region no rule-based policy reaches: faster than the quickest holding policy and more even than the most even one. MAPPO is not plotted here, because its trip-time cost was measured on a separate seed set.';
   return card;
 }
 
@@ -156,7 +156,7 @@ function tableCard(state, rows, pols) {
     const body = data.map(r => el('tr', {}, COLS.map(c => el('td', { title: c.sec && r[c.k] != null ? fmtSec(r[c.k]) + minTip(r[c.k]) : '' }, fmtOr(r[c.k], c.f)))));
     wrap.replaceChildren(
       el('h2', {}, 'Numbers behind the charts'),
-      el('p', { class: 'sub' }, 'Click a column heading to sort. Means over 8 seeds.'),
+      el('p', { class: 'sub' }, 'Click a column heading to sort. Means over 8 seeds for the rule-based policies and over 3 test seeds for MAPPO.'),
       el('div', { class: 'row-actions' },
         el('label', { class: 'check' }, el('input', { type: 'checkbox', ...(all ? { checked: '' } : {}), onchange: e => { all = e.target.checked; draw(); } }), ' Show all routes and scenarios'),
         el('button', { class: 'btn', type: 'button', onclick: () => download(data) }, 'Download CSV')),
@@ -178,7 +178,7 @@ export async function renderPolicies(root, state, data) {
   const pols = policiesPresent(data), rows = allRows(data);
   let mode = 'r20';
   root.append(el('h1', {}, 'Policy Comparison'),
-    el('p', { class: 'lede' }, `How the four rule-based holding policies compare on ${scenarioLabel(state.cond)}, across all three routes. 401-M (held out) was never used to tune the twin.`));
+    el('p', { class: 'lede' }, `How the four rule-based holding policies and the learned MAPPO controller compare on ${scenarioLabel(state.cond)}, across all three routes. 401-M (held out) was never used to tune the twin. Rule-based policies use 8 seeds; MAPPO uses 3 separate test seeds, so compare the two groups with care.`));
   const toggle = el('div', { class: 'row-actions' },
     el('span', { class: 'note', style: 'margin:0' }, 'Bunching measure:'),
     el('div', { class: 'seg', role: 'group', 'aria-label': 'Bunching measure' },
