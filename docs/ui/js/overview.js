@@ -148,7 +148,7 @@ export function renderOverview(root, state, data) {
     el('div', { class: 'status' },
       statusCard('Part 1 · Data and baselines', 'Done', 'done', 'Cleaned timetable and GPS speeds, bunching labels, rule-based policies.'),
       statusCard('Part 2 · Digital twin and dashboard', 'Done', 'done', 'Calibrated SUMO twin, labelled dataset, baseline experiments, dashboard.'),
-      statusCard('Part 3 · Predictor and MAPPO', 'Results pending', 'pending', 'No predictor or MAPPO results exist yet; none are shown.')));
+      statusCard('Part 3 · Predictor and MAPPO', 'Done', 'done', 'Bunching predictors, MAPPO holding controller, ablations and IPPO, evaluated on test seeds 101 to 103. See Learned Controllers.')));
 }
 function policyTable(rows, rl, sl) {
   const head = ['Policy', 'Headway CV', 'Bunched < 20%', 'Bunched < 50%', 'Mean wait', 'Mean trip time', 'Mean hold'];

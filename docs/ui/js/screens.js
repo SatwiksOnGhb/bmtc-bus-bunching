@@ -7,7 +7,7 @@ export const SCREENS = [
   { id: 'policies',   label: 'Policy Comparison',   stage: 2, about: 'KPI bars with seed spread, trade-off scatter, scenario heatmap and sortable table.' },
   { id: 'headways',   label: 'Headway Quality',     stage: 2, about: 'Headway-ratio distributions and bunched share by hour.' },
   { id: 'validation', label: 'Simulation Validation', stage: 2, about: 'Simulated vs timetable trip time, GPS road speeds and the digital-twin pipeline.' },
-  { id: 'learned',    label: 'Learned Controllers', stage: 4, about: 'Bunching predictor and MAPPO controller panels. These stay in a pending state until real result rows exist.' },
+  { id: 'learned',    label: 'Learned Controllers', stage: 4, about: 'Bunching predictor results and the MAPPO controller with its ablations, on test seeds 101 to 103.' },
   { id: 'about',      label: 'About & Limitations', stage: 4, about: 'Team, course, data sources and every known limitation of the simulation.' },
 ];
 export function renderStub(root, screen) {
